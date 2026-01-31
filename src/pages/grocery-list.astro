@@ -1,0 +1,9 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import GroceryManager from "../components/react/GroceryManager.tsx";
+---
+
+<BaseLayout title="Grocery List">
+  <h1>🛒 Grocery List</h1>
+  <GroceryManager client:load />
+</BaseLayout>

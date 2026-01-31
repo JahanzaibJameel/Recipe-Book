@@ -1,0 +1,27 @@
+---
+const { title } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <link rel="stylesheet" href="/styles/style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <a href="/" style="display:inline-block;margin-bottom:16px;">
+        ← Back to recipes
+      </a>
+
+      <h1>{title}</h1>
+
+      <article class="recipe-detail">
+        <slot />
+      </article>
+    </div>
+  </body>
+</html>

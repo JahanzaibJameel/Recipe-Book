@@ -1,0 +1,9 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MealPlanner from "../components/svelte/MealPlanner.svelte";
+---
+
+<BaseLayout title="Meal Planner">
+  <h1>📅 Meal Planner</h1>
+  <MealPlanner client:load />
+</BaseLayout>

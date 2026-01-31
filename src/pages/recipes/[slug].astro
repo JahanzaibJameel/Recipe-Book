@@ -1,0 +1,38 @@
+---
+import { getCollection } from "astro:content";
+import RecipeLayout from "../../layouts/RecipeLayout.astro";
+import AddToGroceryButton from "../../components/react/AddToGroceryButton.tsx";
+
+export async function getStaticPaths() {
+  const recipes = await getCollection("recipes");
+
+  return recipes.map((recipe) => ({
+    params: { slug: recipe.slug },
+    props: { recipe }
+  }));
+}
+
+const { recipe } = Astro.props;
+const { Content } = await recipe.render();
+---
+
+<RecipeLayout title={recipe.data.title}>
+  <p><strong>Description:</strong> {recipe.data.description}</p>
+
+  <p>
+    ⏱ {recipe.data.prepTime + recipe.data.cookTime} min ·
+    🍽 {recipe.data.servings}
+  </p>
+
+  <h2>Ingredients</h2>
+  <ul>
+    {recipe.data.ingredients.map((ing) => (
+      <li>{ing.name} — {ing.amount} {ing.unit}</li>
+    ))}
+  </ul>
+
+  <h2>Instructions</h2>
+  <Content />
+
+  <AddToGroceryButton client:load ingredients={recipe.data.ingredients} />
+</RecipeLayout>

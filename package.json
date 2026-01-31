@@ -9,6 +9,11 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.17.1"
+    "@astrojs/mdx": "^4.3.13",
+    "@astrojs/react": "^4.4.2",
+    "@astrojs/svelte": "^7.2.5",
+    "astro": "^5.17.1",
+    "svelte-dnd-action": "^0.9.69",
+    "zustand": "^5.0.10"
   }
 }
